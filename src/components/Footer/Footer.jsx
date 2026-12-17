@@ -1,6 +1,7 @@
 import React from "react";
 // import { Link } from "react-router-dom";
 import logo from '../../assets/images/logos/wave_logo-7.png';
+import { bookingUrl } from '../../data/booking';
 import './Footer.scss';
 
 
@@ -14,7 +15,7 @@ const Footer = () => {
          </div>
          <div className="footer__managed-by">
             <p className="footer__header">Managed by Be My Guest Waiheke</p>
-            <a href="https://bemyguestwaiheke.co.nz/collections/matiatia-bay" target="_blank" rel="noopener noreferrer" className="footer__managed-link">Visit Be My Guest Waiheke</a>
+            <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="footer__managed-link">Visit Be My Guest Waiheke</a>
          </div>
          <div className="footer__contact">
             <p className="footer__header">Contact Us</p>
