@@ -1,5 +1,6 @@
 import React, { useEffect, useRef} from "react";
 import { Link, useNavigate} from "react-router-dom";
+import { bookingUrl } from '../../data/booking';
 import suiteData from '../../data/suiteData';
 import Hero from "../../components/Hero/Hero"
 import Header from "../../components/Header/Header";
@@ -8,8 +9,6 @@ import "./Home.scss"
 
 
 const Home = () => {
-   const bookingUrl = "https://bemyguestwaiheke.co.nz/collections/matiatia-bay";
-
    const paragraphRefs = useRef([]);
    useEffect(() => {
       const options = {
