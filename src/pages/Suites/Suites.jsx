@@ -1,7 +1,5 @@
-import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
-import Header from "../../components/Header/Header";
-import Footer from "../../components/Footer/Footer";
+import { useCallback } from "react";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import Popup from "../../components/Popup/Popup";
 import suiteData from "../../data/suiteData";
 import "./Suites.scss";
@@ -9,26 +7,24 @@ import "./Suites.scss";
 const Suites = () => {
   const { suiteSlug } = useParams();
   const navigate = useNavigate();
-  const routedSuite = suiteData.find((suite) => suite.slug === suiteSlug);
-  const [selectedSuite, setSelectedSuite] = useState(routedSuite ?? null);
-
-  useEffect(() => {
-    setSelectedSuite(routedSuite ?? null);
-  }, [routedSuite]);
+  const { state } = useLocation();
+  const selectedSuite = suiteData.find((suite) => suite.slug === suiteSlug);
+  const openedFromSuiteList = state?.openedFromSuiteList === true;
 
   const openSuite = (suite) => {
-    setSelectedSuite(suite);
-    navigate(`/suites/${suite.slug}`, { replace: true });
+    navigate(`/suites/${suite.slug}`, { state: { openedFromSuiteList: true } });
   };
 
-  const closeSuite = () => {
-    setSelectedSuite(null);
-    navigate("/suites", { replace: true });
-  };
+  const closeSuite = useCallback(() => {
+    if (openedFromSuiteList) {
+      navigate(-1);
+    } else {
+      navigate("/suites", { replace: true });
+    }
+  }, [navigate, openedFromSuiteList]);
 
   return (
-    <main className="page">
-      <Header />
+    <>
       <header className="suites-hero">
         <div className="suites-hero__inner shell">
           <div className="suites-hero__title">
@@ -73,8 +69,7 @@ const Suites = () => {
       </section>
 
       <Popup show={Boolean(selectedSuite)} onClose={closeSuite} suite={selectedSuite} />
-      <Footer />
-    </main>
+    </>
   );
 };
 

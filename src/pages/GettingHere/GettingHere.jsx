@@ -1,18 +1,15 @@
 import { Car, Plane, Ship } from "lucide-react";
-import Header from "../../components/Header/Header";
-import Footer from "../../components/Footer/Footer";
 import arrivalImage from "../../assets/images/general/2.jpeg";
 import map from "../../assets/images/general/map.jpg";
 import "./GettingHere.scss";
 
 const seaLinks = [["Fullers", "Walk-on ferry from downtown Auckland", "https://www.fullers.co.nz/destinations-and-experiences/destinations/waiheke-island/"], ["Island Direct", "Walk-on ferry from downtown Auckland", "https://islanddirect.co.nz/"], ["SeaLink", "Vehicle ferry from Auckland", "https://www.sealink.co.nz/"]];
-const airLinks = [["Island Aviation", "https://islandaviation.co.nz/"], ["Heletranz", "https://www.heletranz.co.nz/product/omana-heli-dine-stay/"], ["Inflite Charters", "https://inflitecharters.com/"], ["Helicopter Me", "https://www.helicopterme.co.nz/"]];
+const airLinks = [["Island Aviation", "https://islandaviation.co.nz/"], ["Heletranz", "https://heletranz.co.nz/waiheke-transfers/"], ["Inflite Charters", "https://inflitecharters.com/"], ["Helicopter Me", "https://www.helicopterme.co.nz/"]];
 const carLinks = [["Waiheke Auto Rentals", "https://www.waihekerentals.co.nz/"], ["GO Rentals", "https://www.gorentals.co.nz/rental-car-locations/waiheke/"]];
 const directionsUrl = "https://www.google.com/maps/dir//140+Delamore+Drive,+Oneroa,+Waiheke+Island+1081,+New+Zealand/@-36.7758583,174.9526125,13z/data=!4m9!4m8!1m0!1m5!1m1!1s0x6d72cb905c7f8a45:0x6f059875bb2cc67e!2m2!1d174.993812!2d-36.7759342!3e0?entry=ttu";
 
 const GettingHere = () => (
-  <main className="page">
-    <Header />
+  <>
     <header className="arrival-hero">
       <img src={arrivalImage} alt="Looking across the coast and water near Delamore Cove" />
       <div className="arrival-hero__veil" />
@@ -55,8 +52,7 @@ const GettingHere = () => (
         <a className="button" href={directionsUrl} target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
       </div>
     </section>
-    <Footer />
-  </main>
+  </>
 );
 
 export default GettingHere;

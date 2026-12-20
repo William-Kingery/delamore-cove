@@ -1,7 +1,5 @@
 import { Link } from "react-router-dom";
-import Header from "../../components/Header/Header";
 import Hero from "../../components/Hero/Hero";
-import Footer from "../../components/Footer/Footer";
 import suiteData from "../../data/suiteData";
 import placeImage from "../../assets/images/general/2.jpeg";
 import "./Home.scss";
@@ -9,8 +7,7 @@ import "./Home.scss";
 const facts = [["04", "Distinct private stays"], ["Bay", "Views across Matiatia"], ["Near", "Oneroa village"], ["Easy", "Onsite parking"]];
 
 const Home = () => (
-  <main className="page">
-    <Header />
+  <>
     <Hero />
 
     <section className="home-intro shell" aria-labelledby="home-intro-title">
@@ -57,8 +54,7 @@ const Home = () => (
         <div className="home-place__links"><Link to="/experiences">Explore Waiheke</Link><Link to="/getting-here">Plan your arrival</Link></div>
       </div>
     </section>
-    <Footer />
-  </main>
+  </>
 );
 
 export default Home;

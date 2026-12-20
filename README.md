@@ -44,3 +44,4 @@ The GitHub deployment integration targets `main`; automatic deploys are disabled
 - `/getting-here` — transport options, map, and directions
 
 The current pre-redesign behavior is recorded in [docs/baseline.md](docs/baseline.md).
+The release candidate checklist and execution notes are in [docs/launch-review](docs/launch-review/README.md).

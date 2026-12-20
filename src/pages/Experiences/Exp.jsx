@@ -1,5 +1,3 @@
-import Header from "../../components/Header/Header";
-import Footer from "../../components/Footer/Footer";
 import coastImage from "../../assets/images/general/13.jpeg";
 import wineImage from "../../assets/images/general/17-web.jpg";
 import foodImage from "../../assets/images/general/18-web.jpg";
@@ -30,6 +28,7 @@ const collections = [
     label: "Walk lightly", title: "Coastal tracks", image: coastImage, alt: "Coastal walking landscape near Matiatia Bay",
     intro: "The Te Ara Hura network traces headlands, coves, and native bush. One of its island loops begins just beyond the property gate.",
     places: [
+      ["Current trail maps", "Find route maps and local track updates before setting out.", "Tourism Waiheke", "https://www.tourismwaiheke.co.nz/explore/walking/te-ara-hura-walkway-maps/"],
       ["Matiatia–Owhanake–Oneroa", "A 9 km northern loop through changing coastal terrain.", "Northern walk", "https://www.alltrails.com/trail/new-zealand/auckland/northern-walk-matiatia-owhanake-oneroa"],
       ["Waiheke short loop", "A 5.6 km loop with access right outside our gates.", "From Delamore Drive", "https://www.alltrails.com/trail/new-zealand/auckland/waiheke-island-short-loop"],
       ["Matiatia–Church Bay–Oneroa", "An 8.3 km southern loop around headlands and bays.", "Southern walk", "https://www.alltrails.com/trail/new-zealand/auckland/southern-walk-matiatia-church-bay-oneroa-loop"],
@@ -39,8 +38,7 @@ const collections = [
 ];
 
 const Experiences = () => (
-  <main className="page">
-    <Header />
+  <>
     <header className="experiences-hero">
       <div className="experiences-hero__inner shell">
         <div className="experiences-hero__title">
@@ -75,8 +73,7 @@ const Experiences = () => (
         </section>
       ))}
     </div>
-    <Footer />
-  </main>
+  </>
 );
 
 export default Experiences;

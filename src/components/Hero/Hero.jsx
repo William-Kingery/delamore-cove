@@ -3,6 +3,9 @@ import { Link } from "react-router-dom";
 import hero01 from "../../assets/images/hero/01.jpg";
 import hero02 from "../../assets/images/hero/02.jpg";
 import hero03 from "../../assets/images/hero/03.jpg";
+import hero03Mobile from "../../assets/images/hero/03-800.webp";
+import hero03Tablet from "../../assets/images/hero/03-1200.webp";
+import hero03Desktop from "../../assets/images/hero/03-1600.webp";
 import hero04 from "../../assets/images/hero/04.jpg";
 import hero05 from "../../assets/images/hero/05.jpg";
 import hero06 from "../../assets/images/hero/06.jpg";
@@ -15,9 +18,8 @@ import hero12 from "../../assets/images/hero/12.jpg";
 import hero13 from "../../assets/images/hero/13.jpg";
 import hero14 from "../../assets/images/hero/14.jpg";
 import hero15 from "../../assets/images/hero/15.jpg";
+import { bookingUrl } from "../../data/booking";
 import "./Hero.scss";
-
-const BOOKING_URL = "https://bemyguestwaiheke.co.nz/collections/matiatia-bay";
 
 const heroImages = [
   { src: hero03, alt: "Aerial view across Matiatia Bay and the Waiheke coastline" },
@@ -61,10 +63,12 @@ const Hero = () => {
     return () => window.clearInterval(timer);
   }, [isPlaying, isInteracting, prefersReducedMotion, activeImage]);
 
-  useEffect(() => {
+  const preloadNextSlide = () => {
+    if (prefersReducedMotion || activeImage === heroImages.length - 1) return;
     const nextImage = new Image();
-    nextImage.src = heroImages[(activeImage + 1) % heroImages.length].src;
-  }, [activeImage]);
+    nextImage.fetchPriority = "low";
+    nextImage.src = heroImages[activeImage + 1].src;
+  };
 
   return (
     <section
@@ -77,13 +81,22 @@ const Hero = () => {
         if (!event.currentTarget.contains(event.relatedTarget)) setIsInteracting(false);
       }}
     >
-      <img
-        key={heroImages[activeImage].src}
-        className="hero__image"
-        src={heroImages[activeImage].src}
-        alt={heroImages[activeImage].alt}
-        fetchPriority={activeImage === 0 ? "high" : "auto"}
-      />
+      <picture key={activeImage}>
+        {activeImage === 0 && (
+          <source
+            type="image/webp"
+            srcSet={`${hero03Mobile} 800w, ${hero03Tablet} 1200w, ${hero03Desktop} 1600w`}
+            sizes="100vw"
+          />
+        )}
+        <img
+          className="hero__image"
+          src={heroImages[activeImage].src}
+          alt={heroImages[activeImage].alt}
+          fetchPriority={activeImage === 0 ? "high" : "auto"}
+          onLoad={preloadNextSlide}
+        />
+      </picture>
       <div className="hero__veil" aria-hidden="true" />
 
       <div className="hero__content shell">
@@ -92,7 +105,7 @@ const Hero = () => {
         <p className="hero__copy">Four private stays held between native bush, open sky, and the changing waters of Matiatia Bay.</p>
         <div className="hero__actions">
           <Link className="button button--light" to="/suites">Explore the suites</Link>
-          <a className="button hero__booking" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Check availability</a>
+          <a className="button hero__booking" href={bookingUrl} target="_blank" rel="noopener noreferrer">Check availability</a>
         </div>
       </div>
 
